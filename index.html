@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Permite a adaptação da página a dispositivos móveis. -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Evita o envio da URL de confirmação como referência. -->
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Confirmação de e-mail | PlantGuard AI</title>
+
+    <!-- Importa a identidade visual da página. -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<main class="page-container">
+
+    <section class="confirmation-card"
+             aria-labelledby="status-title">
+
+        <!-- Identidade visual do aplicativo. -->
+        <header class="brand">
+
+                <span class="brand-icon"
+                      aria-hidden="true">🌱</span>
+
+            <h1>PlantGuard AI</h1>
+
+            <p>Inteligência artificial aplicada à agricultura</p>
+
+        </header>
+
+        <!-- Área atualizada dinamicamente pelo JavaScript. -->
+        <div id="confirmation-status"
+             class="status-container"
+             role="status"
+             aria-live="polite">
+
+            <div id="status-icon"
+                 class="status-icon"
+                 aria-hidden="true">
+
+                ✉
+
+            </div>
+
+            <h2 id="status-title">
+
+                Confirme seu e-mail
+
+            </h2>
+
+            <p id="status-message">
+
+                Confirme seu endereço de e-mail para
+                concluir a verificação da sua conta
+                no PlantGuard AI.
+
+            </p>
+
+        </div>
+
+        <!-- Solicita explicitamente a confirmação. -->
+        <div class="actions">
+
+            <button id="confirm-button"
+                    class="primary-button"
+                    type="button"
+                    disabled>
+
+                Confirmar meu e-mail
+
+            </button>
+
+            <p id="return-message"
+               class="return-message"
+               hidden>
+
+                Retorne ao aplicativo PlantGuard AI
+                e realize o login utilizando suas
+                credenciais.
+
+            </p>
+
+        </div>
+
+        <!-- Mensagem exibida quando o JavaScript está desativado. -->
+        <noscript>
+
+            <p>
+
+                É necessário habilitar o JavaScript
+                para confirmar seu endereço de e-mail.
+
+            </p>
+
+        </noscript>
+
+        <footer class="card-footer">
+
+            <p>
+
+                Cultivando tecnologia.
+                Protegendo suas plantas.
+
+            </p>
+
+            <span>
+
+                    PlantGuard AI • UEPA
+
+                </span>
+
+        </footer>
+
+    </section>
+
+</main>
+
+<!-- Responsável pela lógica de confirmação. -->
+<script type="module" src="confirmation.js"></script>
+
+</body>
+
+</html>

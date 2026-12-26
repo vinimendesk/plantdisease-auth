@@ -1,0 +1,533 @@
+:root {
+
+    /* Cores principais */
+    --color-primary: #327547;
+    --color-primary-dark: #245C36;
+    --color-primary-light: #E8F5E9;
+
+    /* Superfícies */
+    --color-background: #F4F8F5;
+    --color-surface: #FFFFFF;
+    --color-border: #DFE8E1;
+
+    /* Textos */
+    --color-text-primary: #183B25;
+    --color-text-secondary: #637469;
+
+    /* Estados de sucesso */
+    --color-success: #327547;
+    --color-success-background: #E8F5E9;
+
+    /* Estados de erro */
+    --color-error: #B42318;
+    --color-error-background: #FDECEC;
+
+    /* Tipografia */
+    --font-family: system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Bordas */
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 24px;
+
+    /* Sombra */
+    --card-shadow: 0 16px 48px
+    rgba(24, 59, 37, 0.08);
+
+    /* Transições */
+    --transition-duration: 180ms;
+
+    color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: var(--font-family);
+
+    color: var(--color-text-primary);
+
+    background: var(--color-background);
+
+    line-height: 1.6;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+}
+
+/* Garante que elementos ocultos pelo JavaScript não sejam apresentados por outras regras CSS. */
+
+[hidden] {
+    display: none !important;
+}
+
+.page-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 100vh;
+
+    /* Unidade adaptada à área visível do navegador móvel. */
+    min-height: 100dvh;
+
+    padding: 24px;
+
+    background: radial-gradient(
+            ellipse at top,
+            var(--color-primary-light),
+            var(--color-background) 70%
+    );
+}
+
+
+.confirmation-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    min-width: 0;
+
+    padding: 40px;
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--card-shadow);
+
+    text-align: center;
+}
+
+
+.brand {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 64px;
+
+    height: 64px;
+
+    margin-bottom: 4px;
+
+    background: var(--color-primary-light);
+
+    border-radius: 18px;
+
+    font-size: 32px;
+}
+
+.brand h1 {
+
+    font-size: 28px;
+
+    font-weight: 750;
+
+    letter-spacing: -0.8px;
+
+    color: var(--color-primary);
+}
+
+.brand p {
+
+    font-size: 13px;
+
+    color: var(--color-text-secondary);
+}
+
+.status-container {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 32px 0 24px;
+}
+
+.status-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 88px;
+
+    height: 88px;
+
+    border-radius: 50%;
+
+    background: var(--color-primary-light);
+
+    color: var(--color-primary);
+
+    font-size: 40px;
+
+    font-weight: 600;
+
+    transition:
+            background-color var(--transition-duration),
+            color var(--transition-duration);
+}
+
+.status-container h2 {
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+
+    line-height: 1.3;
+}
+
+.status-container p {
+
+    max-width: 340px;
+
+    font-size: 15px;
+
+    color: var(--color-text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+
+.status-container.is-loading .status-icon {
+
+    /* Oculta o símbolo original sem alterar seu conteúdo. */
+    font-size: 0;
+}
+
+.status-container.is-loading .status-icon::after {
+
+    content: "";
+
+    width: 36px;
+
+    height: 36px;
+
+    border: 4px solid rgba(50, 117, 71, 0.18);
+
+    border-top-color: var(--color-primary);
+
+    border-radius: 50%;
+
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+.status-container.is-success .status-icon {
+
+    background: var(--color-success-background);
+
+    color: var(--color-success);
+}
+
+.status-container.is-success h2 {
+
+    color: var(--color-success);
+}
+
+
+.status-container.is-error .status-icon {
+
+    background: var(--color-error-background);
+
+    color: var(--color-error);
+}
+
+.status-container.is-error h2 {
+
+    color: var(--color-error);
+}
+
+
+.actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+
+.primary-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: var(--radius-medium);
+
+    background: var(--color-primary);
+
+    color: #FFFFFF;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+            background-color var(--transition-duration),
+            transform var(--transition-duration),
+            box-shadow var(--transition-duration);
+}
+
+/* Aplica o hover somente em dispositivos compatíveis. */
+
+@media (hover: hover) {
+
+    .primary-button:not(:disabled):hover {
+
+        background: var(--color-primary-dark);
+
+        box-shadow: 0 6px 16px
+        rgba(50, 117, 71, 0.18);
+
+        transform: translateY(-1px);
+    }
+}
+
+/* Feedback visual durante o clique. */
+
+.primary-button:not(:disabled):active {
+
+    transform: translateY(0);
+}
+
+/* Acessibilidade para navegação por teclado. */
+
+.primary-button:focus-visible {
+
+    outline: 3px solid var(--color-primary);
+
+    outline-offset: 4px;
+}
+
+/* Impede interações durante operações indisponíveis. */
+
+.primary-button:disabled {
+
+    background: #DCE5DE;
+
+    color: #526458;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none;
+}
+
+.return-message {
+
+    padding: 16px;
+
+    background: var(--color-background);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-medium);
+
+    color: var(--color-primary-dark);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+noscript p {
+
+    margin-top: 16px;
+
+    padding: 12px;
+
+    border-radius: var(--radius-small);
+
+    background: var(--color-error-background);
+
+    color: var(--color-error);
+
+    font-size: 13px;
+}
+
+.card-footer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-top: 32px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.card-footer p {
+
+    font-size: 12px;
+
+    color: var(--color-text-secondary);
+}
+
+.card-footer span {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--color-primary);
+}
+
+@media (max-width: 480px) {
+
+    .page-container {
+
+        padding: 16px;
+    }
+
+    .confirmation-card {
+
+        padding: 28px 24px;
+
+        border-radius: 20px;
+    }
+
+    .brand {
+
+        padding-bottom: 24px;
+    }
+
+    .brand h1 {
+
+        font-size: 25px;
+    }
+
+    .brand p {
+
+        font-size: 12px;
+    }
+
+    .status-container {
+
+        padding: 28px 0 20px;
+    }
+
+    .status-container h2 {
+
+        font-size: 22px;
+    }
+
+    .status-container p {
+
+        font-size: 14px;
+    }
+
+    .status-icon {
+
+        width: 76px;
+
+        height: 76px;
+
+        font-size: 34px;
+    }
+
+    .card-footer {
+
+        margin-top: 24px;
+
+        padding-top: 20px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
